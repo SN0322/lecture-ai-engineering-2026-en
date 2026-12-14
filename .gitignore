@@ -21,3 +21,25 @@ learning_log/
 mlflow.db
 mlruns/
 mlartifacts/
+
+# Local browser and temporary files
+/.quri_browser_profile/
+/fixtures/
+/tmp_fixtures/
+
+# Local lecture recordings
+/lecture7.mp4
+
+# Local Japanese lecture transcripts and data
+/lectures/01/lecture01_ja.vtt
+/lectures/02/lecture02_ja.vtt
+/lectures/03/lecture03_ja.vtt
+/lectures/04/lecture04_ja.vtt
+/lectures/05/lecture05_ja.vtt
+/lectures/06/lecture06_ja.vtt
+/lectures/07/lecture07_ja.vtt
+/lectures/08/lecture08_ja.vtt
+
+# Local Lecture 07 data
+/lectures/07/lecture07_bilingual.json
+/lectures/07/lecture07_en.vtt
