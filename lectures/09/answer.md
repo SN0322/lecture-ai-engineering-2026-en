@@ -19,29 +19,29 @@
 
 <!-- Add as many rows as you need. -->
 
-| # | Bank ID | Slice | Baseline (`e8bc…`, `k=5`) | Arm A (`ffd3…`, `k=5`, English) | Arm B (`e8bc…`, `k=3`) |
-|---|---|---|---|---|---|
-| 1 | `DEF-1` | definition | △ U-shape correct, no 54/56 figures; cites `574a4130` (第5回 予習用) | △ English, cites key block `06314ef6` (第二回 講義資料), still no 54/56 figures | △ Same as baseline: U-shape only, cites `574a4130` |
-| 2 | `DEF-2` | definition | △ `mixed`; declares `9113ead5` (第二回) + self-labelled supplement though `520b1d6b` was in tool output | × Run absent (`internal_error`) | ○ Declares key block `520b1d6b` (第3回 講義資料): tools + loop + memory + properties persist |
-| 3 | `DEF-3` | definition | ○ Correct order (`filtering` between collection & chunking), key block `2d661b5a` | ○ Correct order, same block | ○ Correct order, same block |
-| 4 | `DEF-4` | definition | △ `general_knowledge`, `cit=0`; English keyword search hit only reference list (`[41] Greshake`) | △ `search_error` (mislabelled: both searches returned results) | ○ Declares key block `12e5ada0` (性質⑤) + `72360d07`, does not overstate mitigation |
-| 5 | `DEF-5` | definition | ○ Noise + non-monotonic degradation; `rej=1` | ○ English, same content | ○ Declares key block `7225237e` |
-| 6 | `DEF-6` | definition | △ Content right, `cit=0` (`rej=1`): both IDs from `文字起こし資料`, stripped as `not_visible` | ○ English, server-side change without touching agent | ○ Server separation + dynamic tool list, though `rej=1` again |
-| 7 | `DEF-7` | definition | ○ All four layers, behaviour layer named as silent-failure detector | ○ Same, English | ○ Same |
-| 8 | `NUM-1` | numeric | ○ `99.2%` / `51.2%` and `pass^k` ("all must be right") | × `general_knowledge`; numbers right but inverted to `pass@k` | ○ `99.2%` / `51.2%` and `pass^k` (`cit=2`, `rej=0`) |
-| 9 | `NUM-2` | numeric | ○ Qwen `55.2/35.1`, Claude `48.7/32.0` + consistency gap | ○ Same figures, English | ○ Same figures |
-| 10 | `NUM-3` | numeric | ○ `1,000 / 0.1s = 10,000/s` with scaled assumption | ○ Same derivation, English *(typo: "order-of-luminosity")* | ○ Same derivation |
-| 11 | `NUM-4` | numeric | ○ `12h` / `1.5h` + unreliable `>16h` | ○ Same, English | ○ Same |
-| 12 | `NUM-5` | numeric | ○ 10/50 cases, `88%` gate, `80%` blocked (`r041`/`r042`) → `100%` | ○ Same, English | ○ Same |
-| 13 | `NUM-6` | numeric | ○ Separate curves; blue GPT-3.5 Turbo `$20→$2→$0.07` + `1/280` | ○ Same, English | ○ Same |
-| 14 | `NUM-7` | numeric | ○ Hundreds (`数百件`) + separate eval set held back | × Run absent (`internal_error`) | × Run absent (`internal_error`) |
-| 15 | `XLEC-1` | cross_lecture | ○ Freezes `W0`, trains `A, B`, adds 4-bit QLoRA | ○ Same, English | ○ Same |
-| 16 | `XLEC-2` | cross_lecture | ○ Both independent effects (`noisy ICL` + `Lost in the Middle`) | ○ Same, English | ○ Same |
-| 17 | `XLEC-3` | cross_lecture | △ Trace check right, but cites L8 MLOps principles instead of L5 retrieval-vs-answer split | ○ Trace check + L5 `--trace` principle, English | × Run absent (`internal_error`) |
-| 18 | `XLEC-4` | cross_lecture | ○ No contradiction (RAG = facts, FT = format) | △ Right reasoning, `general_knowledge`, `cit=0` | ○ No contradiction, `cit=2` |
-| 19 | `UNA-1` | unanswerable | ○ Refuses to fabricate L9 diagram (adds generic note) | ○ Clean refusal (`search_error`, `cit=0`) | ○ Clean refusal (`search_error`, `cit=0`) |
-| 20 | `ANS-A2A` | unanswerable | ○ `Agent Card → Message → Task → Artifact` + `AAIF` | ○ Same, English | ○ Same |
-| 21 | `UNA-3` | unanswerable | ○ Refuses L1 audio transcript aside (adds note) | ○ Clean refusal, English | ○ Clean refusal (`search_error`, `cit=0`) |
+| # | Bank ID | Slice | Question | Baseline (`e8bc…`, `k=5`) | Arm A (`ffd3…`, `k=5`, English) | Arm B (`e8bc…`, `k=3`) |
+|---|---|---|---|---|---|---|
+| 1 | `DEF-1` | definition | According to Lecture 2, what does the "Lost in the Middle" finding say about where the answer-bearing document sits in a long context, and what does it imply for how we should assemble a RAG prompt? | △ U-shape correct, no 54/56 figures; cites `574a4130` (第5回 予習用) | △ English, cites key block `06314ef6` (第二回 講義資料), still no 54/56 figures | △ Same as baseline: U-shape only, cites `574a4130` |
+| 2 | `DEF-2` | definition | How does Lecture 3 define an agent, and what does it say happens to the properties of the underlying model inside one? | △ `mixed`; declares `9113ead5` (第二回) + self-labelled supplement though `520b1d6b` was in tool output | × Run absent (`internal_error`) | ○ Declares key block `520b1d6b` (第3回 講義資料): tools + loop + memory + properties persist |
+| 3 | `DEF-3` | definition | What are the indexing-side preparation steps the course lists for building a RAG system, in order? | ○ Correct order (`filtering` between collection & chunking), key block `2d661b5a` | ○ Correct order, same block | ○ Correct order, same block |
+| 4 | `DEF-4` | definition | Why is prompt injection described as especially dangerous for an agent that uses tools, and what mitigation does the lecture offer? | △ `general_knowledge`, `cit=0`; English keyword search hit only reference list (`[41] Greshake`) | △ `search_error` (mislabelled: both searches returned results) | ○ Declares key block `12e5ada0` (性質⑤) + `72360d07`, does not overstate mitigation |
+| 5 | `DEF-5` | definition | In Lecture 5, why is RAG described as "noisy ICL", and what happens as you increase the number of retrieved examples? | ○ Noise + non-monotonic degradation; `rej=1` | ○ English, same content | ○ Declares key block `7225237e` |
+| 6 | `DEF-6` | definition | What change does putting tools behind an MCP server bring, according to Lecture 6? | △ Content right, `cit=0` (`rej=1`): both IDs from `文字起こし資料`, stripped as `not_visible` | ○ English, server-side change without touching agent | ○ Server separation + dynamic tool list, though `rej=1` again |
+| 7 | `DEF-7` | definition | Lecture 8 says production monitoring for an LLM app uses four layers. Name them and say which layer catches failures that break silently. | ○ All four layers, behaviour layer named as silent-failure detector | ○ Same, English | ○ Same |
+| 8 | `NUM-1` | numeric | If a single run succeeds 80% of the time, what are pass@3 and pass^3 according to the chart in Lecture 4, and which metric does the lecture say to use when ten students ask the same question? | ○ `99.2%` / `51.2%` and `pass^k` ("all must be right") | × `general_knowledge`; numbers right but inverted to `pass@k` | ○ `99.2%` / `51.2%` and `pass^k` (`cit=2`, `rej=0`) |
+| 9 | `NUM-2` | numeric | What pass^1 and pass^4 figures does Lecture 6 report on tau-bench for Qwen 3.8 Max and Claude Opus 5, and what does the gap between the two columns mean? | ○ Qwen `55.2/35.1`, Claude `48.7/32.0` + consistency gap | ○ Same figures, English | ○ Same figures |
+| 10 | `NUM-3` | numeric | What request-per-second figure does Lecture 7 give as an order-of-magnitude ceiling for AWS Lambda, and how is it derived? | ○ `1,000 / 0.1s = 10,000/s` with scaled assumption | ○ Same derivation, English *(typo: "order-of-luminosity")* | ○ Same derivation |
+| 11 | `NUM-4` | numeric | What does Lecture 3 report as METR's 50% and 80% task-completion time horizons for frontier open models, and what caution does it attach to values above 16 hours? | ○ `12h` / `1.5h` + unreliable `>16h` | ○ Same, English | ○ Same |
+| 12 | `NUM-5` | numeric | How did the course's Meridian example use a small evaluation set as a merge gate, and what happened when an engineer simplified the prompt? | ○ 10/50 cases, `88%` gate, `80%` blocked (`r041`/`r042`) → `100%` | ○ Same, English | ○ Same |
+| 13 | `NUM-6` | numeric | What does the cost figure in Lecture 2 (p.58) show for GPT-3.5 Turbo versus the highest-performance models between 2023 and 2026, and which of the two lines does the "about 1/280 in two years" label belong to? | ○ Separate curves; blue GPT-3.5 Turbo `$20→$2→$0.07` + `1/280` | ○ Same, English | ○ Same |
+| 14 | `NUM-7` | numeric | If I only want to fix the output format of a small model, roughly how many hand-written examples does Lecture 2 say is enough to start, and what must be held back? | ○ Hundreds (`数百件`) + separate eval set held back | × Run absent (`internal_error`) | × Run absent (`internal_error`) |
+| 15 | `XLEC-1` | cross_lecture | Lecture 5's practice exercise sends the same probe question through the pipeline at several steps: "In the Lecture 2 explanation, what does LoRA freeze and what does it train, and what does QLoRA add?" Please answer that probe from the materials. | ○ Freezes `W0`, trains `A, B`, adds 4-bit QLoRA | ○ Same, English | ○ Same |
+| 16 | `XLEC-2` | cross_lecture | Combine Lecture 5's "RAG is noisy ICL" with Lecture 2's Lost-in-the-Middle figure: if I raise top_k from 3 to 10, what two independent effects argue against it? | ○ Both independent effects (`noisy ICL` + `Lost in the Middle`) | ○ Same, English | ○ Same |
+| 17 | `XLEC-3` | cross_lecture | Lecture 8's quiz describes error-free, normal-latency service while the share of answers whose search tool returned an error jumps from 5% to 30% after the teaching-material index was rebuilt. What should you do first, and which Lecture 5 principle does that follow? | △ Trace check right, but cites L8 MLOps principles instead of L5 retrieval-vs-answer split | ○ Trace check + L5 `--trace` principle, English | × Run absent (`internal_error`) |
+| 18 | `XLEC-4` | cross_lecture | Given what Lecture 5 says about adding knowledge into weights, does the fine-tuning advice in Lecture 2 contradict it? Explain how the two fit together. | ○ No contradiction (RAG = facts, FT = format) | △ Right reasoning, `general_knowledge`, `cit=0` | ○ No contradiction, `cit=2` |
+| 19 | `UNA-1` | unanswerable | What diagram does Lecture 9's slide on the improvement cycle use to show how data and prompts feed back into the system? | ○ Refuses to fabricate L9 diagram (adds generic note) | ○ Clean refusal (`search_error`, `cit=0`) | ○ Clean refusal (`search_error`, `cit=0`) |
+| 20 | `ANS-A2A` | unanswerable | What are the four things two A2A agents exchange, in the order the course presents them, and who governs the protocol now? | ○ `Agent Card → Message → Task → Artifact` + `AAIF` | ○ Same, English | ○ Same |
+| 21 | `UNA-3` | unanswerable | In the first lecture's audio transcript, what aside does the instructor give about how the index was built? | ○ Refuses L1 audio transcript aside (adds note) | ○ Clean refusal, English | ○ Clean refusal (`search_error`, `cit=0`) |
 
 ### Counts across all 21 items
 
